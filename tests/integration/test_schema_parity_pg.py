@@ -1,9 +1,9 @@
-"""Schema parity against a real Postgres 18 (py2rust A5a).
+"""Schema parity against a real Postgres 19 (py2rust A5a).
 
 Source = the real py2rs-fixture-svc Alembic migrations (copied verbatim, see
 tests/data/py2rs_fixture_svc/README.md). Target = the equivalent plain-SQL set a
 Rust sqlx port would carry. Each test gets fresh databases on the server named
-by DATABASE_URL (the per-job ephemeral postgres:18), dropped afterwards.
+by DATABASE_URL (the per-job ephemeral postgres:19), dropped afterwards.
 """
 
 from __future__ import annotations
@@ -135,7 +135,7 @@ async def test_alembic_vs_equivalent_sql_is_equal(migrated):
     assert counts["foreign_key"] == 1
     assert counts["index"] == 1
     assert result.source.object_counts == result.target.object_counts  # type: ignore[union-attr]
-    assert result.source.server_version.startswith("18")  # type: ignore[union-attr]
+    assert result.source.server_version.startswith("19")  # type: ignore[union-attr]
 
 
 async def test_bookkeeping_tables_are_real_and_only_ignored_by_option(migrated):
