@@ -1,7 +1,11 @@
 version: 2
-# Re-validated 2026-12-15: the direct opentelemetry dependencies are upper-bounded to
-# logfire-sdk's range (<1.46 / instrumentation <0.67b0) in pyproject.toml, so the
-# update group resolves. This touch makes Dependabot re-evaluate the stale job.
+# The direct opentelemetry-* dependencies are upper-bounded in pyproject.toml to
+# logfire-sdk's range (via pydantic-ai[logfire]: <1.46 / instrumentation <0.67b0).
+# Dependabot's uv updater still proposes minor bumps past that bound (api/sdk 1.46.x)
+# and never updates the beta instrumentation packages (0.66bN), so every attempt is
+# unsatisfiable: api 1.46.x conflicts with instrumentation <0.67b0 (needs api<=1.45.3).
+# Ignore the otel packages; bump them together with logfire-sdk when its cap moves
+# (measured 2026-12-21, job #1805537332).
 
 # Re-validated 2026-11-14: the pydantic-ai/openai ceilings that made every proposed
 # upgrade unsatisfiable were lifted, and coding-client is consumed from git at an exact rev.
@@ -18,6 +22,10 @@ updates:
         update-types: ["minor", "patch"]
     ignore:
       - dependency-name: ty
+      - dependency-name: opentelemetry-api
+      - dependency-name: opentelemetry-sdk
+      - dependency-name: opentelemetry-exporter-otlp-proto-http
+      - dependency-name: opentelemetry-instrumentation-fastapi
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }
